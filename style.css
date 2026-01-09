@@ -1,0 +1,315 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body{
+    background-color: rgb(247, 242, 242);
+}
+
+/*Header*/
+header{
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    top: 0;
+    padding: 1rem 0;
+    background-color: black;
+}
+header .container{
+    padding-bottom: 10px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;   
+}
+.brand {
+    display: flex;
+    align-items: center;
+}
+.brand img {
+    width: 80px;        /* logo size */
+    height: 80px;
+    object-fit: cover;
+    margin-right: 10px;
+    border-radius: 50%; /* optional – looks nice */
+}
+.brand h1 {
+    color: goldenrod;
+    margin: 0;
+}
+.container h1{
+    margin-right: 400px;
+    padding-right: 150px;
+    color: goldenrod;
+}
+nav ul{
+    display: flex; 
+    flex-direction: row;             
+    justify-content: center;    
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+nav ul li{
+    color: white;
+    margin-left: 3rem;
+    display: inline-block;
+    text-decoration: dotted;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+nav ul li:hover{
+    color: blue;
+    transform: translateY(-3px);
+}
+
+/*home*/
+.hero{
+    background-image: url("https://img.freepik.com/premium-photo/dark-delightful-dine-food-black-background-photo_960396-51954.jpg");
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: calc(100vh - 80px);   /* header height */
+    margin-top: 80px;
+}
+.overlay {
+    position: absolute;
+    inset: 0;  /* top, right, bottom, left = 0 */
+    background: rgba(0, 0, 0, 0.5); /* 🔥 transparency */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+.overlay p{
+    font-size: 2.5rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+}
+.overlay h1{
+    font-size: 3rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+.overlay h2{
+    font-size: 2rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/*Menu*/
+.menu-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+.menu-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+/* Tabs */
+.menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.menu-tabs button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+.menu-tabs button.active {
+    border-color: goldenrod;
+    color: goldenrod;
+}
+
+/* Menu Items */
+.menu-content {
+    position: relative;
+    overflow: hidden;
+}
+.menu-items {
+    display: none;
+    animation: slide 0.4s ease;
+}
+.menu-items.active {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.item {
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Slide animation */
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/*Reservation*/
+.reservation{
+    background-image: url("https://www.tastingtable.com/img/gallery/how-long-are-you-willing-to-wait-for-a-table-at-a-fancy-restaurant-exclusive-survey/l-intro-1665780279.jpg");
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: height: calc(100vh - 80px);    
+}
+.reservation .container h1{
+    color: #d4af37;
+    text-align: center;
+    margin-left: 580px;
+    font-size: 3rem;
+}
+.reservation .container p{
+    font-size: 2rem;
+    text-align: center;
+    color: #f1c40f;
+}
+#bookingForm{
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+#bookingForm input,
+#bookingForm select,
+#bookingForm textarea{
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border: 1px solid white;
+    border-radius: 30px;
+    font-size: 1rem;
+}
+#bookingForm textarea{
+    height: 100px;
+    resize: vertical;
+}
+#bookingForm button{
+    align-self: center;
+    margin: 15px;
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 15px;
+    border: 1px ;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+#bookingForm button:hover{
+    background-color: blue;
+    /*background-color: darkred;*/
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Modal background */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Modal box */
+.modal-content {
+  background: #ffffff;
+  padding: 30px 35px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: slideUp 0.4s ease-in-out;
+}
+
+/* Success heading */
+.modal-content h3 {
+  color: #2e7d32; /* premium green */
+  margin-bottom: 10px;
+}
+
+/* Message */
+.modal-content p {
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #999;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/*Contact*/
+.contact .container{
+    background-color: black;
+    padding-bottom: 2rem;
+}
+.contact .container h1{
+    color: white;
+    text-align: center;
+    margin-left: 540px;
+    font-size: 2.8rem;
+    padding-bottom: 10px;
+    padding-top: 15px;
+}
+.contact .container p{
+    text-align: center;
+    color: white;
+    padding: 3px;
+}
+
+/*footer*/
+footer{
+    background-color: rgb(43, 55, 67);
+    color: white;
+    padding: 1rem;
+}
